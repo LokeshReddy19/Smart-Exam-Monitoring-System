@@ -132,10 +132,13 @@ Set `ADMIN_PASSWORD` in Render to a private password of at least 16 characters;
 the admin username is `admin`. The API creates or updates this admin account
 when it starts. Never use `admin` as the password or commit secrets.
 
-The Blueprint uses a free API service with ephemeral storage. SQLite data and
-candidate registration photos can be lost when Render restarts or redeploys the
-service; use this setup for demos, not durable exam records. Hosted AI session
-reports are unavailable unless Ollama is running locally alongside the API.
+The Blueprint connects the API to a free Render Postgres database for session,
+candidate, monitoring, and alert records. Free Render Postgres is limited to
+1 GB, has no backups, and expires after 30 days; upgrade it in Render for
+longer-term use. Existing local SQLite data is not copied into Postgres.
+Candidate registration photos remain on the API's ephemeral filesystem and
+can be lost after a restart or redeploy. Hosted AI session reports are
+unavailable unless Ollama is running locally alongside the API.
 
 ## AI fundamentals demo exam
 
