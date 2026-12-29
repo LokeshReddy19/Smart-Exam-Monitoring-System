@@ -316,6 +316,8 @@ def get_session_report(
         "session_status": session.status,
         "start_time": session.start_time,
         "end_time": session.end_time,
+        "exam_score": session.exam_score,
+        "exam_score_total": session.exam_score_total,
         "total_events": len(events),
         "event_counts": event_counts,
         **analysis,

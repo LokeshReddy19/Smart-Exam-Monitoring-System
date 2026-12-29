@@ -8,6 +8,7 @@ from fastapi import FastAPI
 
 # Database configuration and models
 from app.database.database import Base, SessionLocal, engine
+from app.database.migrations import ensure_exam_score_columns
 from app.models.candidate import Candidate
 from app.models.exam_session import ExamSession
 from app.models.alert_evidence import AlertEvidence
@@ -103,6 +104,7 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 # Inspects all imported SQLAlchemy models and creates tables in SQLite if missing
 Base.metadata.create_all(bind=engine)
+ensure_exam_score_columns(engine)
 
 # ---------------------------------------------------------------------------
 # Router Registration

@@ -48,6 +48,8 @@ export default function CandidateSession() {
                 submissionConfirmed: true,
                 sessionId: data?.id ?? sessionId,
                 submittedAt: data?.end_time,
+                examScore: data?.exam_score,
+                examScoreTotal: data?.exam_score_total,
             },
         });
     }
@@ -194,7 +196,10 @@ export default function CandidateSession() {
         setPendingAction('submit');
         setError('');
         try {
-            const { data } = await submitSession(sessionId);
+            const submittedAnswers = session.status === 'IN_PROGRESS'
+                ? aiDemoQuestions.map((_, index) => answers[index])
+                : null;
+            const { data } = await submitSession(sessionId, submittedAnswers);
             navigateToSubmissionSuccess(data);
         } catch (requestError) {
             const fallbackMessage = session.status === 'PAUSED'
@@ -297,8 +302,8 @@ export default function CandidateSession() {
                                         <span className="eyebrow">EXAM QUESTIONS</span>
                                         <h2>Questions</h2>
                                         <p className="demo-quiz__intro">
-                                            Answer five multiple-choice questions. Your answers and score stay in this page;
-                                            the backend only receives the session submission.
+                                            Answer five multiple-choice questions. Your choices are graded on submission;
+                                            marks are saved with the session, but individual answers are not stored.
                                         </p>
                                     </div>
                                 </div>
@@ -553,8 +558,8 @@ export default function CandidateSession() {
                     <div className="session-bottom-note">
                         <span className="session-bottom-note__icon" aria-hidden="true">i</span>
                         <p>
-                            This version records session status and monitoring events. The API
-                            does not provide exam questions or collect answers.
+                            The API grades your submitted choices and records your marks with the session.
+                            Individual answer choices are not stored.
                         </p>
                         <Link className="subtle-link" to="/candidate">Dashboard</Link>
                     </div>

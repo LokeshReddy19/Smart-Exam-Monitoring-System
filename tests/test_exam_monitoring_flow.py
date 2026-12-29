@@ -404,10 +404,21 @@ class ExamMonitoringFlowTests(unittest.TestCase):
         status_code, _, submitted = self.request(
             "POST",
             f"/sessions/{session_id}/submit",
+            {"answers": [0, 1]},
+            token=candidate_one_token,
+        )
+        self.assertEqual(status_code, 422)
+
+        status_code, _, submitted = self.request(
+            "POST",
+            f"/sessions/{session_id}/submit",
+            {"answers": [0, 1, 1, 0, 0]},
             token=candidate_one_token,
         )
         self.assertEqual(status_code, 200)
         self.assertEqual(submitted["status"], "SUBMITTED")
+        self.assertEqual(submitted["exam_score"], 5)
+        self.assertEqual(submitted["exam_score_total"], 5)
 
         status_code, _, _ = self.request(
             "POST",
@@ -425,6 +436,8 @@ class ExamMonitoringFlowTests(unittest.TestCase):
         self.assertEqual(status_code, 200)
         self.assertEqual(final_report["session_status"], "SUBMITTED")
         self.assertEqual(final_report["total_events"], 4)
+        self.assertEqual(final_report["exam_score"], 5)
+        self.assertEqual(final_report["exam_score_total"], 5)
 
         status_code, _, _ = self.request("GET", "/admin/analytics")
         self.assertEqual(status_code, 401)

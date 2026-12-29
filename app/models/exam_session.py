@@ -32,6 +32,9 @@ class ExamSession(Base):
     # Examination submission time
     end_time = Column(DateTime(timezone=True), nullable=True)
 
+    exam_score = Column(Integer, nullable=True)
+    exam_score_total = Column(Integer, nullable=True)
+
     # Session creation time
     created_at = Column(
         DateTime(timezone=True),

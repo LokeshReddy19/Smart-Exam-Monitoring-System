@@ -7,8 +7,6 @@ const aiDemoQuestions = [
             'To replace every software program with a database',
             'To ensure computers never make mistakes',
         ],
-        correctOption: 0,
-        explanation: 'AI enables computer systems to perform tasks such as learning, reasoning, and understanding language.',
     },
     {
         question: 'Which example best describes supervised learning?',
@@ -18,8 +16,6 @@ const aiDemoQuestions = [
             'A program sorts files alphabetically',
             'A computer turns off unused applications',
         ],
-        correctOption: 1,
-        explanation: 'Supervised learning uses labeled examples so a model can learn to predict the known answers.',
     },
     {
         question: 'Which area of AI focuses on understanding and generating human language?',
@@ -29,8 +25,6 @@ const aiDemoQuestions = [
             'Database indexing',
             'Robotics hardware',
         ],
-        correctOption: 1,
-        explanation: 'Natural language processing (NLP) works with text and spoken language.',
     },
     {
         question: 'What is generative AI designed to do?',
@@ -40,8 +34,6 @@ const aiDemoQuestions = [
             'Guarantee that every prediction is correct',
             'Replace the need for computer networks',
         ],
-        correctOption: 0,
-        explanation: 'Generative AI produces new content based on patterns learned from data.',
     },
     {
         question: 'Which practice supports responsible use of AI?',
@@ -51,8 +43,6 @@ const aiDemoQuestions = [
             'Use personal data without permission',
             'Hide how an AI system affects people',
         ],
-        correctOption: 0,
-        explanation: 'Reviewing outputs and evaluating bias helps people use AI more safely and fairly.',
     },
 ];
 

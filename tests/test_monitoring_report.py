@@ -21,6 +21,7 @@ from app.routes.monitoring_event import (
     router,
 )
 from app.schemas.face_metric import FaceMetricsBatchCreate
+from app.schemas.exam_session import SessionSubmit
 from app.schemas.monitoring_event import (
     MonitoringEventCreate,
     SessionMonitoringReport,
@@ -225,7 +226,12 @@ class MonitoringReportTests(unittest.TestCase):
         session = self.db.get(ExamSession, self.session_id)
         self.assertIsNotNone(session.end_time)
         with self.assertRaises(HTTPException) as error:
-            submit_session(self.session_id, self.db, 1)
+            submit_session(
+                self.session_id,
+                SessionSubmit(answers=[0, 1, 1, 0, 0]),
+                self.db,
+                1,
+            )
 
         self.assertEqual(error.exception.status_code, 400)
 

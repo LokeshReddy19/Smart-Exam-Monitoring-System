@@ -144,5 +144,7 @@ unavailable unless Ollama is running locally alongside the API.
 
 The candidate exam page includes a five-question multiple-choice demo about AI.
 Candidates can select one option per question and submit the exam to see their
-score and explanations. The demo questions and quiz score are held in the
-frontend; exam answers are not stored by the backend.
+marks. The backend grades submitted choices using its answer key and stores the
+marks with the session; individual answers are not stored. Marks are displayed
+to the candidate after submission and in the admin session report. They are
+demo-exam results, not independently verified evidence of exam performance.

@@ -5,7 +5,8 @@ from sqlalchemy.orm import Session
 from app.core.security import get_current_candidate_id
 from app.database.database import get_db
 from app.models.exam_session import ExamSession
-from app.schemas.exam_session import SessionResponse
+from app.schemas.exam_session import SessionResponse, SessionSubmit
+from app.services.exam_grading import AI_DEMO_ANSWER_KEY, grade_ai_demo_answers
 
 router = APIRouter(
     prefix="/sessions",
@@ -61,6 +62,7 @@ def start_session(
 @router.post("/{session_id}/submit", response_model=SessionResponse)
 def submit_session(
     session_id: int,
+    submission: SessionSubmit,
     db: Session = Depends(get_db),
     current_candidate_id: int = Depends(get_current_candidate_id),
 ):
@@ -73,9 +75,25 @@ def submit_session(
             status_code=400,
             detail="A disqualified session cannot be submitted.",
         )
+    exam_score = None
+    if submission.answers is None:
+        if session.status == "IN_PROGRESS":
+            raise HTTPException(
+                status_code=422,
+                detail="Answers are required to submit an in-progress exam.",
+            )
+    else:
+        try:
+            exam_score = grade_ai_demo_answers(submission.answers)
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
 
     session.status = "SUBMITTED"
     session.end_time = datetime.now(timezone.utc)
+    session.exam_score = exam_score
+    session.exam_score_total = (
+        len(AI_DEMO_ANSWER_KEY) if exam_score is not None else None
+    )
     db.commit()
     db.refresh(session)
     return session

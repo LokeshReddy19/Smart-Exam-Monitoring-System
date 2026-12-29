@@ -35,6 +35,8 @@ class SessionMonitoringReport(BaseModel):
     session_status: str
     start_time: datetime | None
     end_time: datetime | None
+    exam_score: int | None = None
+    exam_score_total: int | None = None
     total_events: int
     event_counts: dict[str, int]
     integrity_score: int

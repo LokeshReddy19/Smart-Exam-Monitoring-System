@@ -90,6 +90,9 @@ export default function AdminReports() {
             ['Session status', report.session_status],
             ['Started at', formatDateTime(report.start_time)],
             ['Ended at', formatDateTime(report.end_time)],
+            ['Exam marks', Number.isInteger(report.exam_score)
+                ? `${report.exam_score}/${report.exam_score_total}`
+                : 'Not recorded'],
             ['Total events', report.total_events],
             ['Integrity indicator', report.integrity_score],
             ['Risk label', report.risk_label],
@@ -212,6 +215,14 @@ export default function AdminReports() {
                             <div>
                                 <span>{report.session_status === 'SUBMITTED' ? 'Submission time' : 'Ended at'}</span>
                                 <strong>{formatDateTime(report.end_time)}</strong>
+                            </div>
+                            <div>
+                                <span>Exam marks</span>
+                                <strong>
+                                    {Number.isInteger(report.exam_score)
+                                        ? `${report.exam_score} / ${report.exam_score_total}`
+                                        : 'Not recorded'}
+                                </strong>
                             </div>
                         </div>
                     </section>

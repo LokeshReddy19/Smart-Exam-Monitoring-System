@@ -41,6 +41,12 @@ export default function CandidateSubmissionSuccess() {
                         <dt>Final status</dt>
                         <dd><StatusBadge status="SUBMITTED" /></dd>
                     </div>
+                    {Number.isInteger(state.examScore) && Number.isInteger(state.examScoreTotal) && (
+                        <div>
+                            <dt>Exam marks</dt>
+                            <dd>{state.examScore} / {state.examScoreTotal}</dd>
+                        </div>
+                    )}
                 </dl>
                 <Link className="button button--primary" to="/candidate">
                     Return to candidate dashboard

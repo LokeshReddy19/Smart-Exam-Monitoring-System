@@ -28,8 +28,8 @@ export function startSession() {
     return API.post('/sessions/start');
 }
 
-export function submitSession(sessionId) {
-    return API.post(`/sessions/${sessionId}/submit`);
+export function submitSession(sessionId, answers) {
+    return API.post(`/sessions/${sessionId}/submit`, { answers });
 }
 
 export function recordMonitoringEvent(sessionId, eventType) {
