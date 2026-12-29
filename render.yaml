@@ -10,6 +10,10 @@ services:
     envVars:
       - key: SECRET_KEY
         generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: EVIDENCE_ENCRYPTION_KEY
         sync: false
       - key: CORS_ORIGINS

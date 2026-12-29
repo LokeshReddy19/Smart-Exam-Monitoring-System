@@ -128,7 +128,9 @@ create a Blueprint from that branch. The frontend is configured to call
 Render generates `SECRET_KEY`. When prompted for `EVIDENCE_ENCRYPTION_KEY`,
 provide a Fernet key generated locally with
 `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Do not commit either key.
+Set `ADMIN_PASSWORD` in Render to a private password of at least 16 characters;
+the admin username is `admin`. The API creates or updates this admin account
+when it starts. Never use `admin` as the password or commit secrets.
 
 The Blueprint uses a free API service with ephemeral storage. SQLite data and
 candidate registration photos can be lost when Render restarts or redeploys the

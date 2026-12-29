@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import os
 from contextlib import asynccontextmanager
 from threading import Event, Thread
@@ -32,10 +33,25 @@ from app.services.evidence_storage import (
     delete_expired_evidence,
     run_evidence_retention_worker,
 )
+from app.services.admin_bootstrap import provision_admin
 
+logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(application):
+    admin_password = os.getenv("ADMIN_PASSWORD", "")
+    if admin_password:
+        with SessionLocal() as db:
+            provision_admin(
+                db,
+                os.getenv("ADMIN_USERNAME", "admin"),
+                admin_password,
+            )
+    else:
+        logger.warning(
+            "Admin account was not provisioned. Set ADMIN_PASSWORD to enable admin login."
+        )
+
     with SessionLocal() as db:
         delete_expired_evidence(db)
 
