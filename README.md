@@ -119,7 +119,7 @@ sessions, not continuously, and are never sent to an AI model.
 ## Deploying on Render
 
 The root `render.yaml` Blueprint defines a FastAPI API service and a React
-static site on the `final-project` branch. Connect the repository to Render and
+static site on the `main` branch. Connect the repository to Render and
 create a Blueprint from that branch. The frontend is configured to call
 `https://examguard-api.onrender.com`; update `VITE_API_BASE_URL` and
 `CORS_ORIGINS` in the Blueprint if the Render service names or domains change.

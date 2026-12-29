@@ -3,7 +3,7 @@ services:
     name: examguard-api
     runtime: python
     plan: free
-    branch: final-project
+    branch: main
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -18,7 +18,7 @@ services:
   - type: web
     name: examguard-web
     runtime: static
-    branch: final-project
+    branch: main
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
