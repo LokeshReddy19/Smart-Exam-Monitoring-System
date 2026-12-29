@@ -121,8 +121,9 @@ sessions, not continuously, and are never sent to an AI model.
 The root `render.yaml` Blueprint defines a FastAPI API service and a React
 static site on the `main` branch. Connect the repository to Render and
 create a Blueprint from that branch. The frontend is configured to call
-`https://examguard-api.onrender.com`; update `VITE_API_BASE_URL` and
-`CORS_ORIGINS` in the Blueprint if the Render service names or domains change.
+`https://examguard-api-e7ek.onrender.com`, and the API allows the frontend at
+`https://examguard-web-a5dz.onrender.com`. Update `VITE_API_BASE_URL` and
+`CORS_ORIGINS` in the Blueprint if the Render service domains change.
 
 Render generates `SECRET_KEY`. When prompted for `EVIDENCE_ENCRYPTION_KEY`,
 provide a Fernet key generated locally with

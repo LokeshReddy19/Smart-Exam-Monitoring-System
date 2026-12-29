@@ -13,7 +13,7 @@ services:
       - key: EVIDENCE_ENCRYPTION_KEY
         sync: false
       - key: CORS_ORIGINS
-        value: https://examguard-web.onrender.com
+        value: https://examguard-web-a5dz.onrender.com
 
   - type: web
     name: examguard-web
@@ -24,7 +24,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://examguard-api.onrender.com
+        value: https://examguard-api-e7ek.onrender.com
     routes:
       - type: rewrite
         source: /*
